@@ -7,7 +7,7 @@ Blockschaltbild zu entwerfen - Bloecke werden per Klick auf die
 Zeichenflaeche gelegt, per Drag & Drop positioniert und durch Linien zu
 einem Ablauf verschaltet (aehnlich Node-RED).
 
-**Aktuelle Version: v1.9.0**
+**Aktuelle Version: v1.9.1**
 
 ## Bloecke
 
@@ -40,6 +40,8 @@ Bedienung:
   (Test)"-Knopf.
 
 **Merker:** Der aktuelle Wert wird live im Block angezeigt; mit dem ✎-Knopf laesst er sich von Hand setzen (z. B. zum Testen). Wird der Startwert im Dialog geaendert, gilt er sofort. Mit der Option "Wert nach einem Neustart behalten" wird der Wert in `markers.json` (neben `config.json`) gespeichert - bei sehr haeufigen Aenderungen (mehrmals pro Sekunde) besser nicht remanent verwenden, um den Speicher des Geraets zu schonen. Wahr sind die Werte `1`, `true`, `on`, `an`, `ein`, `ja`, `yes`, `wahr`.
+
+**iPad/iPhone als Web-App:** Seite in Safari oeffnen, Teilen-Knopf -> "Zum Home-Bildschirm". Das Programm liefert dafuer ein eigenes Symbol (drei verbundene Bloecke), den Namen "Ablaufplaner" und startet ohne Browserleiste im Vollbild. Hat das Geraet zuvor schon ein Lesezeichen mit anderem/leerem Symbol angelegt, dieses loeschen und neu hinzufuegen (iOS merkt sich das Symbol).
 
 **Linien:** Jede Linie (rechter Ausgang -> linker Eingang) traegt Ablauf **und** Wert und darf zwischen beliebigen Bloecken gezogen werden. An **Bedingung**, **UND**, **ODER** und **Rechnen** koennen beliebig viele Linien enden; bei Bedingung und Rechnen stehen die Eingangsbuchstaben A, B, C ... an den Linien (Reihenfolge = Reihenfolge des Ziehens, im Dialog per "Eingaenge tauschen" aenderbar). Kommt ein Ablauf ueber eine Linie an, liest der Block die aktuellen Werte aller seiner Eingaenge (zuletzt empfangene Nachricht, Merker-Wert, Rechenergebnis ...); ein Eingang ohne bisherigen Wert beendet den Zweig mit einem Hinweis im Ereignisprotokoll. Ein **Merker** hat Ein- **und** Ausgang und laesst sich ueberall anschliessen: als Ziel (setzen, speichern ...) und als Eingang (sein Wert). Wertet eine Bedingung oder Wartezeit einen Merker ueber den Dialog aus, zeichnet das Programm weiterhin automatisch eine gestrichelte, hellblaue Linie. Das Ereignisprotokoll nennt je Eingang den Wert bzw. Ja/Nein; die Ablaufanzeige schickt bei jedem gelesenen Eingang einen blauen (Wert) bzw. gruenen/roten (Ja/Nein) Punkt ueber die Linie.
 
